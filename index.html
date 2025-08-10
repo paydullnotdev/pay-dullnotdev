@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .login-container {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 25px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    opacity: 0;
+    filter: blur(10px);
+    animation: fadeInBlur 1.5s ease forwards;
+  }
+
+  @keyframes fadeInBlur {
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  .login-container h2 {
+    margin-bottom: 20px;
+  }
+
+  .login-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+  }
+
+  .login-container button {
+    width: 100%;
+    padding: 10px;
+    background: #ff6600;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .login-container button:hover {
+    background: #e65c00;
+  }
+
+  /* Beranda (disembunyikan dulu) */
+  .beranda {
+    display: none;
+    padding: 20px;
+    animation: fadeInBlur 1.5s ease forwards;
+  }
+
+  .beranda img {
+    width: 200px;
+    border-radius: 10px;
+  }
+
+  a {
+    color: #ff6600;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="login-container" id="loginPage">
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<div class="beranda" id="homePage">
+  <h1>My name : Dull Not Dev</h1>
+  <p>I Can Make Script, Ban, Unban, Website, Form HTML, and others.</p>
+  <hr>
+  <h2>This is my payment</h2>
+
+  <form onsubmit="return kirimWhatsApp();">
+    <label>My Dana:</label><br>
+    <input type="text" id="dana" placeholder="081234187519"><br><br>
+
+    <label>My GoPay:</label><br>
+    <input type="text" id="gopay" placeholder="081234187519"><br><br>
+
+    <label>My Qris:</label><br>
+    <input type="text" id="qris" placeholder="Kode atau Keterangan Qris"><br><br>
+
+    <img src="https://img1.pixhost.to/images/7759/629458267_uploaded_image.jpg" alt="Qris"><br><br>
+
+    <button type="submit">Kirim Bukti Tf</button>
+  </form>
+
+  <hr>
+  <h2>This is my contact</h2>
+  <ul>
+    <li><a href="https://wa.me/6281234187519" target="_blank">WhatsApp</a></li>
+    <li><a href="https://t.me/dullnotdev" target="_blank">Telegram</a></li>
+  </ul>
+</div>
+
+<script>
+function login() {
+  const user = document.getElementById('username').value;
+  const pass = document.getElementById('password').value;
+
+  if (user === 'dullnotdev' && pass === '123456789') {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('homePage').style.display = 'block';
+  } else {
+    alert('Username atau password salah!');
+  }
+}
+
+function kirimWhatsApp() {
+  const dana = document.getElementById('dana').value;
+  const gopay = document.getElementById('gopay').value;
+  const qris = document.getElementById('qris').value;
+
+  const pesan =
+    `Oi bang dull, on ga?? mau send bukti tf:\n\n` +
+    `📱 Dana: ${dana}\n` +
+    `📱 GoPay: ${gopay}\n` +
+    `🧾 Qris: ${qris}\n\n` +
+    `📤 Mohon lihat data saya di atas, dan berikutnya saya akan kirimkan *bukti transfer berupa foto/screenshot.*`;
+
+  const url = `https://wa.me/6281234187519?text=${encodeURIComponent(pesan)}`;
+  window.open(url, '_blank');
+  return false;
+}
+</script>
+
+</body>
+</html>
